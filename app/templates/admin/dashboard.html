@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}TD Anime Hub Admin{% endblock %}
+{% block content %}
+<style>
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.admin-card{background:linear-gradient(165deg,rgba(21,21,28,.96),rgba(13,13,18,.96));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 14px 32px rgba(0,0,0,.3)}
+.admin-card h1,.admin-card h2{font-size:1.5rem;background:linear-gradient(100deg,#fff,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{padding:11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.admin-table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.admin-table-wrap{overflow:auto;border-radius:var(--radius-sm)}
+.admin-input{background:var(--bg-elevated);border:1px solid var(--line);color:var(--text);border-radius:var(--radius-sm);padding:11px 14px;width:min(100%,320px)}
+.admin-input:focus{outline:none;border-color:rgba(255,106,0,.55);box-shadow:0 0 0 3px var(--accent-soft)}
+.admin-btn{background:linear-gradient(125deg,var(--accent),var(--accent-2));border:0;color:#180b02;font-weight:800;border-radius:var(--radius-sm);padding:11px 16px;cursor:pointer;transition:filter .15s}
+.admin-btn:hover{filter:brightness(1.08)}
+</style>
+<h1>Admin Dashboard</h1>
+<div class="admin-grid">
+<div class="admin-card"><span class="muted">Total Users</span><h2>{{ total_users }}</h2></div>
+<div class="admin-card"><span class="muted">Total Files</span><h2>{{ total_files }}</h2></div>
+<div class="admin-card"><span class="muted">CPU Usage</span><h2>{{ cpu }}%</h2></div>
+<div class="admin-card"><span class="muted">RAM Usage</span><h2>{{ ram }}%</h2></div>
+</div>
+<div class="admin-grid" style="margin-top:12px">
+<div class="admin-card"><b>Users</b><p class="muted">Manage registered users.</p><a class="btn" href="/admin/users">View users</a></div>
+<div class="admin-card"><b>Files</b><p class="muted">Search and manage generated links.</p><a class="btn" href="/admin/files">View files</a></div>
+</div>
+
+{% endblock %}
